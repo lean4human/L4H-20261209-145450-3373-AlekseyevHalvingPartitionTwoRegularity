@@ -24,6 +24,30 @@
           "value": "这个问题询问，能否用固定有限个整数序列恢复精确计数，并在二进制末尾添上一位时，用固定的线性规则更新这些序列的值。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list is the unique partition at total zero, where the count is one. The even step from predecessor two allows a single value, and a predecessor of one may be followed by another one. Both identities also apply at input zero.",
+        "correspondence": {
+          "conclusion": "The target is the existence of the indexed family, whose coordinate zero equals the integer cast of the exact count and whose even and odd decimations satisfy their respective integer linear identities.",
+          "correspondence": "Enumerate a source family with the distinguished count first and choose one integer coefficient row per member and per digit. Conversely, the sequences at the finite indices give a finite family, with coefficients combined for any coincident members.",
+          "definitions": "IsHalf represents the floor and ceiling values by natural division. Follows starts at the virtual predecessor n. SourceLists enforces positive parts and exact total n, and count takes the cardinality of these lists.",
+          "hypotheses": "The dimension is any positive natural number. The family and both arrays of integer coefficients are chosen once, with every coordinate and every natural input governed by the two laws.",
+          "reviewer": "site-review-ZvHPh6XRHmUrYFgYx6i5-MLWWG7-xg0jClHqBldkiQg",
+          "scope": "This proposition covers the complete 2-regularity question about a(n). The deficit formula, fixed binary-length maxima, weighted counts and larger-base extension are separate questions in Section 6.",
+          "source_statement": "Section 6, printed page 18, second paragraph of arXiv:2611.01243v1 asks whether a(n) belongs to a finite family of integer sequences closed under both binary decimations. Definition 1 and the following paragraph on page 1 define the sequence at every nonnegative input."
+        },
+        "dependencies": "The target uses Mathlib natural division, finite lists, Nat.card, Fin indices, integer casts and finite sums. Its source correspondence comes from the paper's definitions and the Section 6 question. The TrureTuring result separately supplies the disproof.",
+        "domains": "Totals and all sequence inputs range over natural numbers including zero. Parts are positive naturals, family values and coefficients are integers, and both row and column indices run through Fin d.",
+        "evidence": {
+          "audit_sha256": "8719e03e54b1dc188963f461a121dabec28d4d9cdcf48b1946417aee30448227",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5184e6825a9a23a6acfcd7a4b18cb374e34d8dc52503be9aaa1ec2ac9599ed05"
+        },
+        "nonvacuity": "The finite carrier at each total is defined by actual lists. For example, (7, 4, 2) and (6, 3, 1, 1, 1, 1) both occur at total 13. The distinguished index exists for every allowed dimension, and the laws start at input zero.",
+        "preparer": "site-publication-e7b3dd7c1db7497cc1556d7d9dc72e7a8460d820",
+        "reviewer": "site-review-ZvHPh6XRHmUrYFgYx6i5-MLWWG7-xg0jClHqBldkiQg",
+        "source_sha256": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280",
+        "target_digest": "57e5ecf6b00d7946c664b4f15099e9bf56add6ce5810d8129d445e04b8be1d03"
+      },
       "source": {
         "authors": [
           "Max A. Alekseyev"
@@ -34,7 +58,7 @@
         "revision": "e7b3dd7c1db7497cc1556d7d9dc72e7a8460d820",
         "sha256": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57e5ecf6b00d7946c664b4f15099e9bf56add6ce5810d8129d445e04b8be1d03"
     }
   }
