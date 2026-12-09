@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At total zero, positivity and exact sum leave the empty list. At a positive total, the sum condition requires a nonempty list.",
+      "clause": "ordered-positive-parts",
+      "conclusion": "Each admissible list represents one partition. Its order and repeated entries are preserved when the lists are counted.",
+      "definitions": "List ℕ stores the parts in their given order. SourceLists takes the subtype selected by positivity, exact sum and the successive halving predicate.",
+      "dependencies": "This carrier uses natural lists, membership, summation and Follows. At fixed n the positive entries and length are bounded by n, so the carrier is finite.",
+      "hypotheses": "The positivity test applies to each entry, and parts.sum = n imposes the paper's condition on the whole list.",
+      "nonvacuity": "The paper's example (7, 4, 2) at total 13 satisfies positivity, exact sum and the three successive halving steps.",
+      "quantifiers": "The carrier is defined for each natural total n. Every entry of each finite list must be positive, and all finite lengths enter the carrier.",
+      "scope_and_credit": "Definition 1 on printed page 1 describes admissible partitions and attributes the notion to Clark Kimberling's OEIS A349552 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal halves satisfy one predicate on the same value. At predecessor one, the positive upper half is one, so a terminal one may be repeated.",
+      "clause": "successive-halving",
+      "conclusion": "Starting Follows at n yields the paper's first condition p₁ ∈ H(n) and the subsequent conditions pᵢ ∈ H(pᵢ₋₁).",
+      "definitions": "For a natural predecessor m, m / 2 and (m + 1) / 2 are respectively its lower and upper integer halves.",
+      "dependencies": "The equation uses natural division, disjunction and structural recursion on the list. The sum and positivity tests are supplied by SourceLists.",
+      "hypotheses": "Every step must satisfy IsHalf and every stored entry is subject to the carrier's separate positivity condition.",
+      "nonvacuity": "At predecessor three both one and two are valid next values. The lists (1, 1, 1) and (2, 1) give two different partitions of three.",
+      "quantifiers": "The recursion tests every position of the finite list. Its initial predecessor is n and each later predecessor is the immediately preceding entry.",
+      "scope_and_credit": "The floor and ceiling choice follows Alekseyev's H(m) and Definition 1 on page 1. Page 2 exhibits a partition with repeated terminal ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list has sum zero and Follows evaluates to True. Any nonempty list of positive entries has positive sum.",
+      "clause": "zero-and-total-count",
+      "conclusion": "At zero the carrier has one element, giving a(0) = 1. At each positive total its cardinality gives the sum over all lengths.",
+      "definitions": "Nat.card counts the SourceLists subtype. Length determines the classes counted by aₖ(n), and their disjoint union gives a(n).",
+      "dependencies": "The length bound by n and the part bound by n make Nat.card an ordinary finite cardinality on this carrier.",
+      "hypotheses": "Each list contributing to the count must meet the same positivity, exact total and successive halving conditions.",
+      "nonvacuity": "The zero convention contributes an actual list, and the three-part and six-part examples at thirteen both contribute to the same count.",
+      "quantifiers": "The count is defined for every n in ℕ, with one cardinality of all admissible lists at that total.",
+      "scope_and_credit": "The paragraph following Definition 1 on page 1 sets a₀(0) = 1, sets aₖ(0) = 0 for k > 0, and defines the total count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one already has a distinguished coordinate and one coefficient per digit. The positive-dimension condition excludes the empty family.",
+      "clause": "finite-family-and-coefficients",
+      "conclusion": "A witness supplies one fixed finite indexed family and coefficients for both digits. Each row encodes one integer linear combination of the family.",
+      "definitions": "Fin d enumerates the family, ℕ → ℤ gives integer sequences, and c0 and c1 assign one integer to each row and column pair.",
+      "dependencies": "This formulation uses Fin indexing and integer arithmetic. A source family can be enumerated with its distinguished sequence at coordinate zero.",
+      "hypotheses": "The distinguished sequence requires d > 0. The definition permits every such d, as well as repeated and linearly dependent coordinates.",
+      "nonvacuity": "For each admitted d, index zero is available and each row sums over all d indices, so dimension and index conditions have instances.",
+      "quantifiers": "The positive dimension, entire family and two arrays of coefficients are chosen existentially before the universal conditions on i and n.",
+      "scope_and_credit": "The second paragraph of Section 6 on page 18 supplies the finite-family question. The indexed form writes out the choice of linear-combination coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality at n = 0 fixes the distinguished coordinate to one, and positive n uses the cardinality of the positive-list carrier.",
+      "clause": "distinguished-count",
+      "conclusion": "The distinguished coordinate equals the entire count sequence, with each value matched at its original input.",
+      "definitions": "Within ClosedFamily the parameter a has type ℕ → ℤ. The target supplies the integer cast of the corresponding natural list count.",
+      "dependencies": "The identity uses the zero element of Fin d and the natural-to-integer cast of the count at each n.",
+      "hypotheses": "The proof hd places zero in Fin d. Source families can be indexed with the member a at this position.",
+      "nonvacuity": "The identity binds values at every input, including the examples at zero and at thirteen coming from the partition definition.",
+      "quantifiers": "The equality at coordinate zero holds for every natural n. It picks one sequence once and identifies all its values with the count.",
+      "scope_and_credit": "The condition corresponds to Section 6's requirement that the family contain a(n). Its distinguished coordinate is an indexing choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the even rule is an identity among values at zero. At dimension one the sum still contains the distinguished coordinate.",
+      "clause": "even-decimation",
+      "conclusion": "The even decimation of each member is an integer linear combination of the same family, as asserted by the even closure law.",
+      "definitions": "Binary digit zero sends n to 2n. The coefficient c0 i j multiplies the j-th sequence value evaluated at the original input n.",
+      "dependencies": "The finite sum uses the canonical finite index type Fin d, and the multiplications and summation are over ℤ.",
+      "hypotheses": "The row of c0 is fixed before n is quantified, and the equation applies to every sequence in the family.",
+      "nonvacuity": "The carrier of indices includes zero and the input domain includes both zero and positive inputs, so the universal equation imposes actual equalities.",
+      "quantifiers": "For every row i in Fin d and natural input n, the equality uses a finite sum over every column j in Fin d.",
+      "scope_and_credit": "Alekseyev's question names b(2n) alongside b(2n + 1) in Section 6. This clause formalizes the digit-zero branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input n = 0 relates each value at one to the values at zero. Taking d = 1 still yields a single-term identity.",
+      "clause": "odd-decimation",
+      "conclusion": "The odd decimation of each family sequence must equal its specified integer linear combination evaluated at n.",
+      "definitions": "Binary digit one sends n to 2n + 1. The odd coefficient array c1 supplies its own fixed integer row for each member.",
+      "dependencies": "The odd formula uses natural arithmetic for the new input and a finite integer sum for the sequence value.",
+      "hypotheses": "The same family b is used in both laws. Its odd coefficient rows are chosen before n and may depend on i and j.",
+      "nonvacuity": "At i = 0 and n = 0 the equation directly constrains the distinguished value a(1) through the family's values at zero.",
+      "quantifiers": "The odd equality ranges over every i in Fin d and every n in ℕ, with j ranging over the full finite family in the sum.",
+      "scope_and_credit": "Section 6 explicitly asks for closure under b(2n + 1) as well as under b(2n). This clause supplies the digit-one branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes counts at initial indices such as zero and one and includes every positive finite dimension in the existence question.",
+      "clause": "regularity-existence",
+      "conclusion": "An affirmative answer proves the displayed existence proposition. The fixed TrureTuring declaration supplies a negative answer by disproving its matrix equivalent.",
+      "definitions": "The target applies ClosedFamily to the integer-valued image of the exact Nat.card count of partitions over all lengths.",
+      "dependencies": "The source target depends on its list carrier and finite-family definitions. The equivalence to matrices is supplied by the separate disproof reference.",
+      "hypotheses": "The underlying partitions must obey Definition 1 and the zero convention. The regularity witness has just the containment and closure conditions.",
+      "nonvacuity": "The count has definite values, including a(0) = 1, and a proposed family would have to realize those values and obey both unbounded input laws.",
+      "quantifiers": "The proposition existentially quantifies one positive finite dimension, one family and the fixed arrays, with the two laws imposed at all inputs.",
+      "scope_and_credit": "Alekseyev poses this question in Section 6 of the fixed paper version. The TrureTuring theorem addresses this same question. The neighboring Section 6 questions have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5184e6825a9a23a6acfcd7a4b18cb374e34d8dc52503be9aaa1ec2ac9599ed05",
+  "repository": "lean4human/L4H-20261209-145450-3373-AlekseyevHalvingPartitionTwoRegularity",
+  "reviewer_operation": "site-review-ZvHPh6XRHmUrYFgYx6i5-MLWWG7-xg0jClHqBldkiQg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6, paragraph two, asks for a finite family of integer sequences containing a(n) and closed under the even and odd decimations. Definition 1 and its following paragraph fix the exact sum, the positive parts, the successive floor or ceiling tests, the all-length count and the unique empty partition of zero. The frozen carrier implements these conditions for every natural total. Enumerating the family with the count first yields one coefficient row for each digit and member. The two Lean laws quantify every natural input including zero, and the distinguished coordinate is pointwise equal to the integer cast of the count. The outer target retains the paper's existence question. The neighboring paragraphs pose separate questions about the deficit, the maximum at each binary length, weights, and larger bases.",
+  "source_digest": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280",
+  "target_id": "proposition"
+}

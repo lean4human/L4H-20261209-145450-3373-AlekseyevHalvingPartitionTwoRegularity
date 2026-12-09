@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer \\(n\\), let \\(a(n)\\) count the halving partitions of \\(n\\) of all lengths. A halving partition is a finite ordered list of positive integers \\(p_1,\\dots,p_k\\) of sum \\(n\\).",
+      "id": "ordered-positive-parts",
+      "lean_fragment": "def AlekseyevHalvingPartitions.SourceLists (n : ℕ) :=\n  {parts : List ℕ // (∀ x ∈ parts, 0 < x) ∧ parts.sum = n ∧\n    AlekseyevHalvingPartitions.Follows n parts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(p_0=n\\) and require\n\\[\np_i\\in\\left\\{\\left\\lfloor p_{i-1}/2\\right\\rfloor,\\left\\lceil p_{i-1}/2\\right\\rceil\\right\\}\n\\qquad(1\\le i\\le k).\n\\]",
+      "id": "successive-halving",
+      "lean_fragment": "  next = previous / 2 ∨ next = (previous + 1) / 2\n\n/-- The successive halving conditions from the given predecessor. -/\ndef AlekseyevHalvingPartitions.Follows : ℕ → List ℕ → Prop\n  | _, [] => True\n  | previous, next :: rest =>\n    AlekseyevHalvingPartitions.IsHalf previous next ∧ AlekseyevHalvingPartitions.Follows next rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty list is the unique halving partition of \\(0\\).",
+      "id": "zero-and-total-count",
+      "lean_fragment": "noncomputable def AlekseyevHalvingPartitions.count (n : ℕ) : ℕ :=\n  Nat.card (AlekseyevHalvingPartitions.SourceLists n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist an integer \\(d\\ge 1\\), integer sequences \\(b_0,\\dots,b_{d-1}\\) with \\(b_0(n)=a(n)\\), and fixed integers \\(c^{(0)}_{ij},c^{(1)}_{ij}\\)",
+      "id": "finite-family-and-coefficients",
+      "lean_fragment": "  ∃ d : ℕ, ∃ hd : 0 < d, ∃ b : Fin d → ℕ → ℤ,\n    ∃ c0 c1 : Fin d → Fin d → ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integer sequences \\(b_0,\\dots,b_{d-1}\\) with \\(b_0(n)=a(n)\\)",
+      "id": "distinguished-count",
+      "lean_fragment": "(∀ n, b ⟨0, hd⟩ n = a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_i(2n)=\\sum_{j=0}^{d-1}c^{(0)}_{ij}b_j(n),",
+      "id": "even-decimation",
+      "lean_fragment": "(∀ i n, b i (2 * n) = ∑ j, c0 i j * b j n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_i(2n+1)=\\sum_{j=0}^{d-1}c^{(1)}_{ij}b_j(n)?",
+      "id": "odd-decimation",
+      "lean_fragment": "(∀ i n, b i (2 * n + 1) = ∑ j, c1 i j * b j n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is \\(a(n)\\) 2-regular?",
+      "id": "regularity-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  AlekseyevHalvingPartitions.ClosedFamily\n    (fun n => (AlekseyevHalvingPartitions.count n : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7b3dd7c1db7497cc1556d7d9dc72e7a8460d820",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of that family for the count of all positive halving lists, including the empty partition at zero. Both decimation identities are required at every natural input.",
+      "credit": "Max A. Alekseyev poses the 2-regularity question in Section 6 of arXiv:2611.01243v1. The text introducing Definition 1 credits Clark Kimberling's OEIS A349552 entry for introducing halving partitions. The negative answer is recorded in the cited TrureTuring declaration.",
+      "motivation": "Alekseyev gives a recursive count whose auxiliary index range grows with the input. Section 6 asks whether the exact sequence still fits in a fixed finite family with integer linear rules for the two binary decimations.",
+      "statement": "For each nonnegative integer \\(n\\), let \\(a(n)\\) count the halving partitions of \\(n\\) of all lengths. A halving partition is a finite ordered list of positive integers \\(p_1,\\dots,p_k\\) of sum \\(n\\). Set \\(p_0=n\\) and require\n\\[\np_i\\in\\left\\{\\left\\lfloor p_{i-1}/2\\right\\rfloor,\\left\\lceil p_{i-1}/2\\right\\rceil\\right\\}\n\\qquad(1\\le i\\le k).\n\\]\nThe empty list is the unique halving partition of \\(0\\).\n\nIs \\(a(n)\\) 2-regular? That is, do there exist an integer \\(d\\ge 1\\), integer sequences \\(b_0,\\dots,b_{d-1}\\) with \\(b_0(n)=a(n)\\), and fixed integers \\(c^{(0)}_{ij},c^{(1)}_{ij}\\) such that, for every \\(0\\le i<d\\) and every \\(n\\ge 0\\),\n\\[\nb_i(2n)=\\sum_{j=0}^{d-1}c^{(0)}_{ij}b_j(n),\\qquad\nb_i(2n+1)=\\sum_{j=0}^{d-1}c^{(1)}_{ij}b_j(n)?\n\\]",
+      "title": "Is the halving-partition count 2-regular? (Alekseyev, §6)"
+    },
+    "zh": {
+      "contribution": "冻结目标把问题写成一个存在命题。它对所有长度的正整数折半列表计数，包含零的空分拆，并要求偶下标与奇下标的更新公式对每个自然数输入成立。",
+      "credit": "Max A. Alekseyev 在 arXiv:2611.01243v1 第 6 节提出 2-正则性问题。定义 1 前的正文将折半分拆这一概念归于 Clark Kimberling 的 OEIS A349552 条目。否证由所引 TrureTuring 固定声明给出。",
+      "motivation": "论文的递推可以计算折半分拆计数，但所需辅助下标的范围随输入变化。作者在第 6 节问，是否能用固定有限个整数序列和两条二进制线性更新规则表达该计数。",
+      "statement": "对每个非负整数 \\(n\\)，记 \\(a(n)\\) 为 \\(n\\) 的所有折半分拆的个数，计入每一种长度。折半分拆是和为 \\(n\\) 的有限正整数有序列表 \\(p_1,\\dots,p_k\\)。令 \\(p_0=n\\)，并要求\n\\[\np_i\\in\\left\\{\\left\\lfloor p_{i-1}/2\\right\\rfloor,\\left\\lceil p_{i-1}/2\\right\\rceil\\right\\}\n\\qquad(1\\le i\\le k).\n\\]\n空列表是 \\(0\\) 的唯一折半分拆。\n\n序列 \\(a(n)\\) 是否为 2-正则序列？也就是说，是否存在整数 \\(d\\ge 1\\)、整数序列 \\(b_0,\\dots,b_{d-1}\\) 以及固定的整数系数 \\(c^{(0)}_{ij},c^{(1)}_{ij}\\)，使得 \\(b_0(n)=a(n)\\)，且对每个 \\(0\\le i<d\\) 和每个 \\(n\\ge 0\\)，都有\n\\[\nb_i(2n)=\\sum_{j=0}^{d-1}c^{(0)}_{ij}b_j(n),\\qquad\nb_i(2n+1)=\\sum_{j=0}^{d-1}c^{(1)}_{ij}b_j(n)?\n\\]",
+      "title": "折半分拆计数是否为 2-正则序列？（Alekseyev，第 6 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145450-3373-AlekseyevHalvingPartitionTwoRegularity",
+  "review_scope": {
+    "boundary_cases": "The empty list is the unique partition at total zero, where the count is one. The even step from predecessor two allows a single value, and a predecessor of one may be followed by another one. Both identities also apply at input zero.",
+    "correspondence": {
+      "conclusion": "The target is the existence of the indexed family, whose coordinate zero equals the integer cast of the exact count and whose even and odd decimations satisfy their respective integer linear identities.",
+      "correspondence": "Enumerate a source family with the distinguished count first and choose one integer coefficient row per member and per digit. Conversely, the sequences at the finite indices give a finite family, with coefficients combined for any coincident members.",
+      "definitions": "IsHalf represents the floor and ceiling values by natural division. Follows starts at the virtual predecessor n. SourceLists enforces positive parts and exact total n, and count takes the cardinality of these lists.",
+      "hypotheses": "The dimension is any positive natural number. The family and both arrays of integer coefficients are chosen once, with every coordinate and every natural input governed by the two laws.",
+      "reviewer": "site-review-ZvHPh6XRHmUrYFgYx6i5-MLWWG7-xg0jClHqBldkiQg",
+      "scope": "This proposition covers the complete 2-regularity question about a(n). The deficit formula, fixed binary-length maxima, weighted counts and larger-base extension are separate questions in Section 6.",
+      "source_statement": "Section 6, printed page 18, second paragraph of arXiv:2611.01243v1 asks whether a(n) belongs to a finite family of integer sequences closed under both binary decimations. Definition 1 and the following paragraph on page 1 define the sequence at every nonnegative input."
+    },
+    "dependencies": "The target uses Mathlib natural division, finite lists, Nat.card, Fin indices, integer casts and finite sums. Its source correspondence comes from the paper's definitions and the Section 6 question. The TrureTuring result separately supplies the disproof.",
+    "domains": "Totals and all sequence inputs range over natural numbers including zero. Parts are positive naturals, family values and coefficients are integers, and both row and column indices run through Fin d.",
+    "nonvacuity": "The finite carrier at each total is defined by actual lists. For example, (7, 4, 2) and (6, 3, 1, 1, 1, 1) both occur at total 13. The distinguished index exists for every allowed dimension, and the laws start at input zero.",
+    "preparer": "site-publication-e7b3dd7c1db7497cc1556d7d9dc72e7a8460d820",
+    "reviewer": "site-review-ZvHPh6XRHmUrYFgYx6i5-MLWWG7-xg0jClHqBldkiQg",
+    "source_sha256": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280",
+    "target_digest": "57e5ecf6b00d7946c664b4f15099e9bf56add6ce5810d8129d445e04b8be1d03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max A. Alekseyev"
+    ],
+    "locator": "arXiv:2611.01243v1, §6 (Discussion), second paragraph (printed p. 18), with Definition 1 and the zero convention (printed p. 1).",
+    "path": "README.md",
+    "prior_credit": "Alekseyev credits Clark Kimberling with introducing halving partitions in OEIS A349552. Alekseyev asks the 2-regularity question in §6. The TrureTuring contributors refute 2-regularity for the full count in HalvingPartitionNonregularity.result.",
+    "revision": "e7b3dd7c1db7497cc1556d7d9dc72e7a8460d820",
+    "sha256": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280"
+  },
+  "source_digest": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280",
+  "sources": {
+    "README.md": {
+      "sha256": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The next value is either the lower or the upper integer half. -/\ndef AlekseyevHalvingPartitions.IsHalf (previous next : ℕ) : Prop :=\n  next = previous / 2 ∨ next = (previous + 1) / 2\n\n/-- The successive halving conditions from the given predecessor. -/\ndef AlekseyevHalvingPartitions.Follows : ℕ → List ℕ → Prop\n  | _, [] => True\n  | previous, next :: rest =>\n    AlekseyevHalvingPartitions.IsHalf previous next ∧ AlekseyevHalvingPartitions.Follows next rest\n\n/-- The halving partitions of the given total. -/\ndef AlekseyevHalvingPartitions.SourceLists (n : ℕ) :=\n  {parts : List ℕ // (∀ x ∈ parts, 0 < x) ∧ parts.sum = n ∧\n    AlekseyevHalvingPartitions.Follows n parts}\n\n/-- The number of halving partitions over all lengths. -/\nnoncomputable def AlekseyevHalvingPartitions.count (n : ℕ) : ℕ :=\n  Nat.card (AlekseyevHalvingPartitions.SourceLists n)\n\n/-- A finite family containing the sequence and closed under both binary decimations. -/\ndef AlekseyevHalvingPartitions.ClosedFamily (a : ℕ → ℤ) : Prop :=\n  ∃ d : ℕ, ∃ hd : 0 < d, ∃ b : Fin d → ℕ → ℤ,\n    ∃ c0 c1 : Fin d → Fin d → ℤ,\n      (∀ n, b ⟨0, hd⟩ n = a n) ∧\n      (∀ i n, b i (2 * n) = ∑ j, c0 i j * b j n) ∧\n      (∀ i n, b i (2 * n + 1) = ∑ j, c1 i j * b j n)\n\n/-- Alekseyev, arXiv:2611.01243v1, §6, asks if the count is 2-regular. -/\ndef wishpool_target_prop : Prop :=\n  AlekseyevHalvingPartitions.ClosedFamily\n    (fun n => (AlekseyevHalvingPartitions.count n : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "57e5ecf6b00d7946c664b4f15099e9bf56add6ce5810d8129d445e04b8be1d03"
+  },
+  "target_id": "proposition"
+}
