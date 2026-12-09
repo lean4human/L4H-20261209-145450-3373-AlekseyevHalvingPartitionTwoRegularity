@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145450-3373-AlekseyevHalvingPartitionTwoRegularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer \\(n\\), let \\(a(n)\\) count the halving partitions of \\(n\\) of all lengths. A halving partition is a finite ordered list of positive integers \\(p_1,\\dots,p_k\\) of sum \\(n\\). Set \\(p_0=n\\) and require\n\\[\np_i\\in\\left\\{\\left\\lfloor p_{i-1}/2\\right\\rfloor,\\left\\lceil p_{i-1}/2\\right\\rceil\\right\\}\n\\qquad(1\\le i\\le k).\n\\]\nThe empty list is the unique halving partition of \\(0\\).\n\nIs \\(a(n)\\) 2-regular? That is, do there exist an integer \\(d\\ge 1\\), integer sequences \\(b_0,\\dots,b_{d-1}\\) with \\(b_0(n)=a(n)\\), and fixed integers \\(c^{(0)}_{ij},c^{(1)}_{ij}\\) such that, for every \\(0\\le i<d\\) and every \\(n\\ge 0\\),\n\\[\nb_i(2n)=\\sum_{j=0}^{d-1}c^{(0)}_{ij}b_j(n),\\qquad\nb_i(2n+1)=\\sum_{j=0}^{d-1}c^{(1)}_{ij}b_j(n)?\n\\]",
+          "title": "Is the halving-partition count 2-regular? (Alekseyev, §6)",
+          "value": "The question asks whether the exact count can be recovered from a fixed finite family of integer sequences that obey linear update rules when a binary digit is appended."
+        },
+        "zh": {
+          "statement": "对每个非负整数 \\(n\\)，记 \\(a(n)\\) 为 \\(n\\) 的所有折半分拆的个数，计入每一种长度。折半分拆是和为 \\(n\\) 的有限正整数有序列表 \\(p_1,\\dots,p_k\\)。令 \\(p_0=n\\)，并要求\n\\[\np_i\\in\\left\\{\\left\\lfloor p_{i-1}/2\\right\\rfloor,\\left\\lceil p_{i-1}/2\\right\\rceil\\right\\}\n\\qquad(1\\le i\\le k).\n\\]\n空列表是 \\(0\\) 的唯一折半分拆。\n\n序列 \\(a(n)\\) 是否为 2-正则序列？也就是说，是否存在整数 \\(d\\ge 1\\)、整数序列 \\(b_0,\\dots,b_{d-1}\\) 以及固定的整数系数 \\(c^{(0)}_{ij},c^{(1)}_{ij}\\)，使得 \\(b_0(n)=a(n)\\)，且对每个 \\(0\\le i<d\\) 和每个 \\(n\\ge 0\\)，都有\n\\[\nb_i(2n)=\\sum_{j=0}^{d-1}c^{(0)}_{ij}b_j(n),\\qquad\nb_i(2n+1)=\\sum_{j=0}^{d-1}c^{(1)}_{ij}b_j(n)?\n\\]",
+          "title": "折半分拆计数是否为 2-正则序列？（Alekseyev，第 6 节）",
+          "value": "这个问题询问，能否用固定有限个整数序列恢复精确计数，并在二进制末尾添上一位时，用固定的线性规则更新这些序列的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Max A. Alekseyev"
+        ],
+        "locator": "arXiv:2611.01243v1, §6 (Discussion), second paragraph (printed p. 18), with Definition 1 and the zero convention (printed p. 1).",
+        "path": "README.md",
+        "prior_credit": "Alekseyev credits Clark Kimberling with introducing halving partitions in OEIS A349552. Alekseyev asks the 2-regularity question in §6. The TrureTuring contributors refute 2-regularity for the full count in HalvingPartitionNonregularity.result.",
+        "revision": "e7b3dd7c1db7497cc1556d7d9dc72e7a8460d820",
+        "sha256": "30d7017c88d473ee90d23a74d62704e43046d3840e002131383a193a409fe280"
+      },
+      "state": "preparing",
+      "target_digest": "57e5ecf6b00d7946c664b4f15099e9bf56add6ce5810d8129d445e04b8be1d03"
+    }
+  }
 }
